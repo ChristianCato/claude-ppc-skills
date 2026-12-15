@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-label="Claude PPC skills logo">
+  <rect width="128" height="128" rx="30" fill="#161b26"/>
+  <text x="64" y="70" text-anchor="middle" font-family="'Iowan Old Style','Palatino Linotype',Palatino,Georgia,serif" font-size="50" fill="#f4f6fb" letter-spacing="-1.5">ppc</text>
+  <path d="M47 106 L64 91 L81 106" fill="none" stroke="#e0533f" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

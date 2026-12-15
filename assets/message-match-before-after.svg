@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 520" width="1280" height="520" role="img" aria-label="Message match: four things the ad promised, what the landing page said, and the fix">
+<defs><style>.sans{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}.serif{font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif}.mono{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace}.old{text-decoration:line-through}</style></defs>
+<rect width="1280" height="520" rx="24" fill="#f4f6f9"/>
+<g class="sans">
+<text x="72" y="70" class="mono" font-size="13" fill="#8a91a0">THE AD SAID</text>
+<text x="420" y="70" class="mono" font-size="13" fill="#8a91a0">THE PAGE SAID</text>
+<text x="820" y="70" class="mono" font-size="13" fill="#8a91a0">THE PAGE NOW SAYS</text>
+
+<text x="72" y="128" class="mono" font-size="13" fill="#8a91a0">Job title</text>
+<text x="72" y="152" font-size="20" fill="#161b26">Warehouse Operative</text>
+<text x="420" y="152" class="old" font-size="19" fill="#9aa0ad">Fulfilment Associate II</text>
+<rect x="820" y="130" width="3" height="28" rx="1.5" fill="#d2453b"/>
+<text x="834" y="152" font-size="20" fill="#161b26">Warehouse Operative</text>
+<line x1="72" y1="182" x2="1208" y2="182" stroke="#1b2030" stroke-opacity="0.07"/>
+
+<text x="72" y="226" class="mono" font-size="13" fill="#8a91a0">Pay</text>
+<text x="72" y="250" font-size="20" fill="#161b26">£13.20 an hour</text>
+<text x="420" y="250" class="old" font-size="19" fill="#9aa0ad">Competitive salary</text>
+<rect x="820" y="228" width="3" height="28" rx="1.5" fill="#d2453b"/>
+<text x="834" y="250" font-size="20" fill="#161b26">£13.20 an hour, £15.80 on nights</text>
+<line x1="72" y1="280" x2="1208" y2="280" stroke="#1b2030" stroke-opacity="0.07"/>
+
+<text x="72" y="324" class="mono" font-size="13" fill="#8a91a0">Location</text>
+<text x="72" y="348" font-size="20" fill="#161b26">Daventry</text>
+<text x="420" y="348" class="old" font-size="19" fill="#9aa0ad">Multiple UK sites</text>
+<rect x="820" y="326" width="3" height="28" rx="1.5" fill="#d2453b"/>
+<text x="834" y="348" font-size="20" fill="#161b26">Daventry, NN11 (DIRFT)</text>
+<line x1="72" y1="378" x2="1208" y2="378" stroke="#1b2030" stroke-opacity="0.07"/>
+
+<text x="72" y="422" class="mono" font-size="13" fill="#8a91a0">Promise</text>
+<text x="72" y="446" font-size="20" fill="#161b26">Apply in 2 minutes</text>
+<text x="420" y="446" class="old" font-size="19" fill="#9aa0ad">Create an account to continue</text>
+<rect x="820" y="424" width="3" height="28" rx="1.5" fill="#d2453b"/>
+<text x="834" y="446" font-size="20" fill="#161b26">Name, phone, right to work. No CV needed.</text>
+</g>
+</svg>

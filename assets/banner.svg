@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 440" width="1280" height="440" role="img" aria-label="Claude PPC skills: stop paying for clicks that can't apply">
+  <defs>
+    <filter id="lift" x="-20%" y="-20%" width="140%" height="160%">
+      <feDropShadow dx="0" dy="1" stdDeviation="1" flood-color="#1b2030" flood-opacity="0.08"/>
+      <feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#1b2030" flood-opacity="0.08"/>
+      <feDropShadow dx="0" dy="24" stdDeviation="24" flood-color="#1b2030" flood-opacity="0.07"/>
+    </filter>
+    <style>
+      .sans{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+      .serif{font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif}
+      .mono{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace}
+      .strike{text-decoration:line-through}
+    </style>
+  </defs>
+  <rect width="1280" height="440" rx="24" fill="#f4f6f9"/>
+
+  <g transform="translate(72 66) scale(0.34375)">
+    <rect width="128" height="128" rx="30" fill="#161b26"/>
+    <text x="64" y="70" text-anchor="middle" class="serif" font-size="50" fill="#f4f6fb" letter-spacing="-1.5">ppc</text>
+    <path d="M47 106 L64 91 L81 106" fill="none" stroke="#e0533f" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <text x="130" y="94" class="mono" font-size="15" fill="#5d6577">/ppc-landing-page  /ppc-tracking  /ppc-message-match  +5</text>
+  <text x="70" y="178" class="serif" font-size="60" fill="#161b26" letter-spacing="-1">Stop paying for clicks</text>
+  <text x="70" y="248" class="serif" font-size="60" fill="#161b26" letter-spacing="-1">that can't apply.</text>
+  <text x="72" y="306" class="sans" font-size="21" fill="#4a5163">Claude Code skills that audit recruitment PPC from the ad</text>
+  <text x="72" y="336" class="sans" font-size="21" fill="#4a5163">to the ATS, then say what to fix first.</text>
+
+  <g filter="url(#lift)">
+    <rect x="776" y="64" width="432" height="312" rx="20" fill="#ffffff"/>
+  </g>
+  <text x="808" y="106" class="mono" font-size="13" fill="#8a91a0">Ad headline</text>
+  <text x="808" y="136" class="sans" font-size="20" fill="#161b26">Class 1 HGV Driver, £42k, Leeds</text>
+
+  <text x="808" y="182" class="mono" font-size="13" fill="#8a91a0">Landing page H1</text>
+  <text x="808" y="212" class="sans strike" font-size="20" fill="#9aa0ad">Join our growing logistics family</text>
+  <rect x="808" y="226" width="3" height="30" rx="1.5" fill="#d2453b"/>
+  <text x="822" y="249" class="serif" font-style="italic" font-size="22" fill="#c23d34">Class 1 HGV Driver in Leeds, £42,000</text>
+
+  <line x1="808" y1="284" x2="1176" y2="284" stroke="#1b2030" stroke-opacity="0.08"/>
+  <text x="808" y="320" class="mono" font-size="13" fill="#8a91a0">Landing page score</text>
+  <text x="808" y="352" class="sans" font-size="15" fill="#5d6577">Message match fixed, +12</text>
+  <text x="1176" y="346" text-anchor="end" class="serif" font-size="40" fill="#161b26">74<tspan class="sans" font-size="16" fill="#8a91a0"> /100</tspan></text>
+</svg>

@@ -1,0 +1,11 @@
+{
+  "name": "claude-ppc-skills",
+  "owner": { "name": "Christian Cato" },
+  "plugins": [
+    {
+      "name": "ppc-skills",
+      "source": "./",
+      "description": "Eight skills that audit recruitment PPC from the ad to the ATS and say what to fix first."
+    }
+  ]
+}

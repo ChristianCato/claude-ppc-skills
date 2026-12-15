@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 520" width="1280" height="520" role="img" aria-label="An example landing page audit scored 61 out of 100 with each deduction listed">
+<defs><style>.sans{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}.serif{font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif}.mono{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace}.old{text-decoration:line-through}</style></defs>
+<rect width="1280" height="520" rx="24" fill="#f4f6f9"/>
+<g class="sans">
+<!-- phone wireframe -->
+<rect x="96" y="56" width="236" height="408" rx="30" fill="#ffffff" stroke="#1b2030" stroke-opacity="0.10"/>
+<rect x="120" y="96" width="188" height="14" rx="4" fill="#d9dde4"/>
+<rect x="120" y="124" width="140" height="10" rx="4" fill="#e6e9ee"/>
+<rect x="120" y="150" width="188" height="96" rx="10" fill="#e6e9ee"/>
+<text x="214" y="204" text-anchor="middle" font-size="12" fill="#8a91a0">stock photo, 2.1 MB</text>
+<rect x="120" y="262" width="188" height="8" rx="4" fill="#e6e9ee"/>
+<rect x="120" y="278" width="170" height="8" rx="4" fill="#e6e9ee"/>
+<rect x="120" y="294" width="180" height="8" rx="4" fill="#e6e9ee"/>
+<line x1="108" y1="330" x2="320" y2="330" stroke="#d2453b" stroke-dasharray="5 5"/>
+<text x="316" y="324" text-anchor="end" class="mono" font-size="11" fill="#c23d34">fold</text>
+<rect x="120" y="352" width="188" height="40" rx="10" fill="#161b26"/>
+<text x="214" y="377" text-anchor="middle" font-size="14" font-weight="600" fill="#f4f6fb">Apply now</text>
+<rect x="120" y="404" width="90" height="34" rx="8" fill="none" stroke="#c4c8d0"/>
+<rect x="218" y="404" width="90" height="34" rx="8" fill="none" stroke="#c4c8d0"/>
+<text x="165" y="426" text-anchor="middle" font-size="11" fill="#8a91a0">Other jobs</text>
+<text x="263" y="426" text-anchor="middle" font-size="11" fill="#8a91a0">Newsletter</text>
+
+<text x="420" y="104" class="serif" font-size="64" fill="#161b26">61<tspan class="sans" font-size="22" fill="#8a91a0"> /100</tspan></text>
+<text x="420" y="138" font-size="17" fill="#5d6577">Landing page audit, Care Assistant, Bristol, mobile</text>
+
+<g font-size="17">
+<text x="420" y="196" fill="#161b26">Apply button below the fold on a 390px screen</text><text x="1200" y="196" text-anchor="end" class="mono" font-size="15" fill="#c23d34">−12</text>
+<line x1="420" y1="214" x2="1200" y2="214" stroke="#1b2030" stroke-opacity="0.07"/>
+<text x="420" y="248" fill="#161b26">Pay missing above the fold, ad shows £12.60 an hour</text><text x="1200" y="248" text-anchor="end" class="mono" font-size="15" fill="#c23d34">−10</text>
+<line x1="420" y1="266" x2="1200" y2="266" stroke="#1b2030" stroke-opacity="0.07"/>
+<text x="420" y="300" fill="#161b26">Three competing exits: other jobs, newsletter, social links</text><text x="1200" y="300" text-anchor="end" class="mono" font-size="15" fill="#c23d34">−8</text>
+<line x1="420" y1="318" x2="1200" y2="318" stroke="#1b2030" stroke-opacity="0.07"/>
+<text x="420" y="352" fill="#161b26">LCP 4.1s on mobile (hero image 2.1 MB)</text><text x="1200" y="352" text-anchor="end" class="mono" font-size="15" fill="#c23d34">−6</text>
+<line x1="420" y1="370" x2="1200" y2="370" stroke="#1b2030" stroke-opacity="0.07"/>
+<text x="420" y="404" fill="#161b26">No shift pattern or start date on the page</text><text x="1200" y="404" text-anchor="end" class="mono" font-size="15" fill="#c23d34">−3</text>
+<line x1="420" y1="422" x2="1200" y2="422" stroke="#1b2030" stroke-opacity="0.07"/>
+<text x="420" y="456" font-size="15" fill="#8a91a0">Example audit. Fix order: button, pay, exits.</text>
+</g>
+</g>
+</svg>
