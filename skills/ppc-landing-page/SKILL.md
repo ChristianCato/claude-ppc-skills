@@ -11,6 +11,8 @@ Visual design, colour and type belong to the UI skills (`ui-polish`, `web-design
 
 ## How to use this skill
 
+**What you need first:** the page URL (or its code), the ads that send traffic to it, and the role it's for. Claude doesn't log into ad accounts by itself, so these come from the person: pasted text, an exported CSV, screenshots, or a connected ad platform if one is set up. If something is missing, ask for it and say where to find it before starting; [`ppc-review`](../ppc-review/SKILL.md) section 1 lists where each export lives.
+
 **Reviewing a page:**
 1. Get the URL or the code, the ad(s) sending traffic to it, and the target role. If you can, load it at 390px wide (a common phone width) as well as desktop.
 2. Go through the sections below in order. Note each problem with where it is (file and line, or a description of the element).

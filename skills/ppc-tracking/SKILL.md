@@ -11,6 +11,8 @@ Facts below were checked against Google, Meta and LinkedIn documentation in Dece
 
 ## How to use this skill
 
+**What you need first:** read access to GTM, GA4 and Google Ads conversions, or screenshots of the tags, triggers and conversion actions, plus the name of the ATS. Claude doesn't log into ad accounts by itself, so these come from the person: pasted text, an exported CSV, screenshots, or a connected ad platform if one is set up. If something is missing, ask for it and say where to find it before starting; [`ppc-review`](../ppc-review/SKILL.md) section 1 lists where each export lives.
+
 **Auditing:**
 1. Get access (or screenshots) to GTM, GA4 admin, Google Ads conversions, the consent banner and the ATS. Open the site with Tag Assistant or the browser's network panel.
 2. Click a test ad URL (add `?gclid=TEST123` to a landing page URL) and go through a full application. Watch what fires, with which consent state, on which domain.

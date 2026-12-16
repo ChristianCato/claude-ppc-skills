@@ -9,6 +9,8 @@ The cheapest saving in recruitment PPC is spend on things that can't work: a job
 
 ## How to use this skill
 
+**What you need first:** every final URL in the account with its spend (the ads or landing pages report), and the list of live roles (the job feed URL or an ATS export). Claude doesn't log into ad accounts by itself, so these come from the person: pasted text, an exported CSV, screenshots, or a connected ad platform if one is set up. If something is missing, ask for it and say where to find it before starting; [`ppc-review`](../ppc-review/SKILL.md) section 1 lists where each export lives.
+
 **Auditing:**
 1. Export every final URL in the account (ads, sitelinks, keywords with their own URLs) and the list of live roles from the ATS or job feed.
 2. Run the checks in sections 1 to 4. Note every failure with the URL, the campaign and the spend since it broke.

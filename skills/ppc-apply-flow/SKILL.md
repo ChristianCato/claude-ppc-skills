@@ -9,6 +9,8 @@ The landing page gets someone to press "Apply". The apply flow decides whether t
 
 ## How to use this skill
 
+**What you need first:** the URL where the application starts, and the funnel numbers from GA4 (visits, apply starts, each step, completes) if there are any. Claude doesn't log into ad accounts by itself, so these come from the person: pasted text, an exported CSV, screenshots, or a connected ad platform if one is set up. If something is missing, ask for it and say where to find it before starting; [`ppc-review`](../ppc-review/SKILL.md) section 1 lists where each export lives.
+
 1. Walk the whole flow yourself on a phone (or at 390px wide), from the ad click to the confirmation screen. Note every screen, field, redirect and domain change.
 2. Get the funnel numbers if they exist: landing page visits, apply starts, each step, completes. `ppc-tracking` covers how to get them if they don't.
 3. Go through the sections below. Note each problem with its step number.

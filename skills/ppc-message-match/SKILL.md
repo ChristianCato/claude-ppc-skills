@@ -9,6 +9,8 @@ A candidate clicks "Warehouse Operative, £13.20 an hour, Daventry" and lands on
 
 ## How to use this skill
 
+**What you need first:** every ad pointing at the page (headlines, descriptions, sitelinks, Meta and LinkedIn text) and the page URL. Claude doesn't log into ad accounts by itself, so these come from the person: pasted text, an exported CSV, screenshots, or a connected ad platform if one is set up. If something is missing, ask for it and say where to find it before starting; [`ppc-review`](../ppc-review/SKILL.md) section 1 lists where each export lives.
+
 1. Collect every ad pointing at the page: headlines, descriptions, sitelinks, Meta primary text and headline, LinkedIn intro and headline, job board titles. Note the keywords or audiences too.
 2. Open the final URL as the candidate would see it, on a phone. Read the first screen and then the apply flow.
 3. Fill in the match table below for each ad (or ad group, if the ads are consistent).

@@ -5,7 +5,7 @@
     {
       "name": "ppc-skills",
       "source": "./",
-      "description": "Eight skills that audit recruitment PPC from the ad to the ATS and say what to fix first."
+      "description": "Nine skills that audit recruitment PPC from the ad to the ATS, score it, say what to fix first and write a report card."
     }
   ]
 }

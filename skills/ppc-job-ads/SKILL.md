@@ -9,6 +9,8 @@ Candidates search for the job they want using the words they know. They don't se
 
 ## How to use this skill
 
+**What you need first:** for writing, the job spec: internal title, pay, location, hours and any client wording rules; for reviewing, the current ads as well. Claude doesn't log into ad accounts by itself, so these come from the person: pasted text, an exported CSV, screenshots, or a connected ad platform if one is set up. If something is missing, ask for it and say where to find it before starting; [`ppc-review`](../ppc-review/SKILL.md) section 1 lists where each export lives.
+
 **Writing:** get the job spec, pay, location, hours, the internal title and any client wording rules. Pick the title (section 1), then write to the platform limits (section 3).
 **Reviewing:** read every ad and job posting for the role. Check them against sections 1 to 4, count characters, and rewrite what fails.
 

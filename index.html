@@ -55,13 +55,13 @@
   h2 { font: 400 clamp(36px, 4.4vw, 60px)/1.02 Newsreader, Georgia, serif; letter-spacing: -0.03em; max-width: 18ch; }
   .lede { margin-top: 18px; font-size: 19px; color: oklch(0.38 0.02 265); max-width: 60ch; }
 
-  .skills { margin-top: 44px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .skills { margin-top: 44px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
   .skill { background: var(--surface); border-radius: 18px; padding: 22px 22px 24px; text-decoration: none; display: grid; gap: 8px; align-content: start; box-shadow: 0 1px 2px oklch(0.2 0.025 265 / 0.05); transition: transform 0.2s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.2s; }
   .skill:hover { transform: translateY(-3px); box-shadow: 0 14px 30px -16px oklch(0.2 0.025 265 / 0.3); }
   .skill .k { font-size: 12px; color: var(--muted); display: flex; justify-content: space-between; }
   .skill b { font: 600 19px/1.2 "Hanken Grotesk", sans-serif; }
   .skill p { font-size: 15px; color: oklch(0.42 0.02 265); }
-  .skill.start { grid-column: span 2; background: var(--ink); color: var(--paper); gap: 14px; padding: 26px 28px; }
+  .skill.start { grid-column: 1 / -1; background: var(--ink); color: var(--paper); grid-template-columns: 1fr 1.4fr; gap: 24px; align-items: center; padding: 28px 30px; }
   .skill.start p { color: oklch(0.86 0.015 265); font-size: 17px; }
   .skill.start .k { color: var(--accent); }
   .skill.start b { font-size: 30px; }
@@ -72,22 +72,24 @@
   .points b { display: block; font-size: 17px; margin-bottom: 6px; }
   .points p { font-size: 15px; color: oklch(0.42 0.02 265); }
 
-  .demos { margin-top: 44px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
-  .demo { background: var(--surface); border-radius: 18px; overflow: hidden; text-decoration: none; display: grid; box-shadow: 0 1px 2px oklch(0.2 0.025 265 / 0.05); transition: transform 0.2s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.2s; }
-  .demo:hover { transform: translateY(-3px); box-shadow: 0 14px 30px -16px oklch(0.2 0.025 265 / 0.3); }
-  .demo img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; object-position: top; border-bottom: 1px solid var(--faint); }
-  .demo div { padding: 18px 20px 22px; }
-  .demo b { font-size: 18px; } .demo p { margin-top: 6px; font-size: 15px; color: oklch(0.42 0.02 265); }
+  .card-shot { margin-top: 44px; border-radius: 22px; overflow: hidden; display: block; box-shadow: 0 1px 2px oklch(0.2 0.025 265 / 0.06), 0 30px 70px -30px oklch(0.2 0.025 265 / 0.35); }
+  .card-shot img { display: block; width: 100%; height: auto; }
+  table.t { width: 100%; border-collapse: collapse; margin-top: 32px; font-size: 15px; background: var(--surface); border-radius: 18px; overflow: hidden; box-shadow: 0 1px 2px oklch(0.2 0.025 265 / 0.05); }
+  table.t th, table.t td { text-align: left; padding: 14px 18px; border-top: 1px solid var(--faint); vertical-align: top; }
+  table.t th { font-size: 13px; font-weight: 600; color: var(--muted); border-top: 0; }
+  table.t td:first-child { font-weight: 600; width: 24%; }
+  table.t code { color: var(--muted); }
+  .verdicts { border-collapse: collapse; margin-top: 28px; font-size: 15px; }
+  .verdicts td, .verdicts th { padding: 10px 28px 10px 0; border-top: 1px solid var(--faint); text-align: left; }
+  .verdicts th { font-weight: 500; color: var(--muted); font-size: 13px; border-top: 0; }
 
   pre { background: var(--surface); border-radius: 16px; padding: 20px 22px; overflow-x: auto; font-size: 14px; line-height: 1.7; box-shadow: 0 0 0 1px var(--faint); }
   .install { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 36px; }
   .install h3 { font-size: 17px; margin-bottom: 10px; }
-  .ask { margin-top: 28px; display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
-  .ask p { background: var(--surface); border-radius: 14px; padding: 14px 18px; font-size: 15px; box-shadow: 0 0 0 1px var(--faint); }
   footer { padding: 48px 0 72px; color: var(--muted); font-size: 15px; border-top: 1px solid var(--faint); }
 
-  @media (max-width: 920px) { .hero, .install { grid-template-columns: 1fr; } .skills, .demos { grid-template-columns: 1fr 1fr; } .skill.start { grid-column: span 2; grid-template-columns: 1fr; } .points, .ask { grid-template-columns: 1fr; } .match { transform: none; } nav .links a:not(.gh) { display: none; } }
-  @media (max-width: 560px) { .skills, .demos { grid-template-columns: 1fr; } .skill.start { grid-column: span 1; } .match { font-size: 13px; } .match .row { grid-template-columns: 60px 1fr 1fr 18px; gap: 8px; } }
+  @media (max-width: 920px) { .hero, .install { grid-template-columns: 1fr; } .skills { grid-template-columns: 1fr 1fr; } table.t td:first-child { width: auto; } .skill.start { grid-template-columns: 1fr; } .points { grid-template-columns: 1fr; } .match { transform: none; } nav .links a:not(.gh) { display: none; } }
+  @media (max-width: 560px) { .skills { grid-template-columns: 1fr; } table.t th, table.t td { padding: 12px; } .skill.start { grid-column: auto; } .match { font-size: 13px; } .match .row { grid-template-columns: 60px 1fr 1fr 18px; gap: 8px; } }
   @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 
   /* The mascot perches on the hero card */
@@ -103,8 +105,8 @@
     <b>Claude PPC skills</b>
     <div class="links">
       <a href="#skills">Skills</a>
-      <a href="#scores">Scores</a>
-      <a href="#demos">Try it</a>
+      <a href="#report">Report card</a>
+      <a href="#give">What to give it</a>
       <a href="#install">Install</a>
       <a class="gh" href="https://github.com/ChristianCato/claude-ppc-skills">GitHub</a>
     </div>
@@ -113,10 +115,10 @@
   <header class="hero">
     <div>
       <h1>Stop paying for clicks that <em>can't</em> apply.</h1>
-      <p>Eight Claude Code skills for recruitment PPC. They check what happens after the click: the page, the apply flow, the tracking and the roles that closed on Friday, then fix what they can.</p>
+      <p>Claude Code skills for anyone running recruitment PPC. Give Claude the ads, the pages and the numbers; it checks what happens after the click, fixes what it can and scores it.</p>
       <div class="ctas">
         <a class="btn dark" href="#install">Install</a>
-        <a class="btn light" href="#demos">Try the demos</a>
+        <a class="btn light" href="skills/ppc-review/report-template.html">Open a sample report card</a>
       </div>
     </div>
     <div class="perch"><img class="mascot" src="assets/mascot.svg" alt="The PPC cursor: an arrow pointer in a headset with a lanyard badge" width="132" height="169"><div class="match" aria-label="An ad compared with its landing page, before and after ppc-message-match: job title, pay, location, shift and the apply promise">
@@ -136,28 +138,62 @@
   </div>
 </section>
 
-<section id="scores">
+<section id="report">
   <div class="wrap">
-    <h2>A score you can argue with.</h2>
-    <p class="lede">Landing pages and tracking are scored out of 100, and reliability in pounds wasted. Every deduction is listed with its points, so the score ranks the fixes rather than grading the team.</p>
-    <div class="shot"><img src="assets/landing-page-audit.svg" alt="An example landing page audit scored 61 out of 100, with five deductions listed next to a phone wireframe" loading="lazy" width="1280" height="520"></div>
+    <h2>A report card you can send to a client.</h2>
+    <p class="lede"><code>/ppc-review</code> runs every skill in order, fixes what's in the agency's control and scores each area out of 100 before and after. A blocker costs 15 points, a major 8, a minor 3 and a polish item 1. Tracking weighs the most, because without it nobody can tell which spend worked. An open blocker means Not ready, and an open major means Nearly there, whatever the number says.</p>
+    <a class="card-shot" href="skills/ppc-review/report-template.html"><img src="assets/previews/report-card.png" alt="A sample PPC review report card for a made-up client: overall 93, Ready for spend, eight area scores before and after, and what the review was given" loading="lazy" width="1280" height="1250"></a>
     <div class="points">
-      <div><b>Phone first</b><p>The page is judged on a 390 px screen, where most applies come from. Five things have to be visible without scrolling: the title from the ad, pay with a unit, a real location, contract and hours, and the apply button.</p></div>
-      <div><b>Money first</b><p><code>ppc-reliability</code> starts with spend on closed roles, dead pages that still return 200 and ATS outages, then sets up the checks that stop it happening again.</p></div>
-      <div><b>Through to the hire</b><p><code>ppc-tracking</code> runs a test click through a full application and checks the click ID reaches the ATS and comes back with the hire.</p></div>
+      <div><b>Click any area for the why</b><p>Each area opens a plain-English breakdown: what was looked at, every deduction with its points, and the ad, page or code it came from.</p></div>
+      <div><b>Says what it rests on</b><p>The card lists what the review was given, such as an ads export for November or read access to GTM, so nobody mistakes it for more than it is.</p></div>
+      <div><b>A version to share</b><p>Add <code>?public</code> to the URL and the URLs and details of anything still open disappear, so it can go wider than the team.</p></div>
     </div>
+    <table class="verdicts">
+      <thead><tr><th>Overall</th><th>Verdict</th></tr></thead>
+      <tbody><tr><td>90–100</td><td>Ready for spend</td></tr><tr><td>75–89</td><td>Nearly there</td></tr><tr><td>60–74</td><td>Needs work</td></tr><tr><td>Below 60</td><td>Not ready</td></tr></tbody>
+    </table>
   </div>
 </section>
 
-<section id="demos" style="background: var(--band)">
+<section id="give" style="background: var(--band)">
   <div class="wrap">
-    <h2>Try it.</h2>
-    <p class="lede">Three working examples of what the skills check, with made-up campaigns. Each is a single HTML file with no libraries; nothing leaves the page.</p>
-    <div class="demos">
-      <a class="demo" href="demos/message-match.html"><img src="assets/previews/demo-message-match.png" alt="An ad, its landing page on a phone and a match table scoring 0 of 5" loading="lazy" width="1200" height="800"><div><b>Message match</b><p>Change the ad or the page and see which of title, pay, location, shift and the apply promise still match.</p></div></a>
-      <a class="demo" href="demos/pacing.html"><img src="assets/previews/demo-pacing.png" alt="A pacing chart: spend to date against an even line, with the projected month end" loading="lazy" width="1200" height="800"><div><b>Budget pacing</b><p>A worked example of pace, month-end projection and the daily budget needed, and what counting today does to it.</p></div></a>
-      <a class="demo" href="demos/click-id.html"><img src="assets/previews/demo-click-id.png" alt="Four steps from ad click to hire, with the click ID lost at the apply redirect" loading="lazy" width="1200" height="800"><div><b>Where the click ID goes</b><p>Follow a gclid from the ad to the job page, the ATS and back with the hire, and see where it gets dropped.</p></div></a>
-    </div>
+    <h2>What to give it.</h2>
+    <p class="lede">The skills don't log into ad accounts. Claude works from what you give it in the chat: pasted text, an exported CSV, screenshots, a URL, or read access you grant yourself. If an ad platform is connected to Claude, it can read from there instead. When something's missing, the skill asks for it and says where to find it.</p>
+    <table class="t">
+      <thead><tr><th>To check</th><th>Give it</th><th>Where to get it</th></tr></thead>
+      <tbody>
+        <tr><td>Ads against pages</td><td>The ads and the page URL</td><td>Google Ads › Ads › Download, or a Google Ads Editor export. Meta Ads Manager › Export. LinkedIn Campaign Manager › Export. For a few ads, paste the text or a screenshot.</td></tr>
+        <tr><td>A landing page or apply flow</td><td>The URL, or the code if you build the page, and the ads pointing at it</td><td>The final URL from the ads export</td></tr>
+        <tr><td>Job ad copy</td><td>Internal title, pay, location, hours and any client wording rules</td><td>The client brief or the ATS</td></tr>
+        <tr><td>Wasted spend</td><td>Every final URL with its spend, and the live roles</td><td>Google Ads › Landing pages report; the job feed URL or an ATS export</td></tr>
+        <tr><td>Tracking</td><td>Read access to GTM, GA4 and Google Ads conversions, or screenshots</td><td>The client's admin adds your login</td></tr>
+        <tr><td>Speed</td><td>The landing pages with the most spend</td><td>Google Ads › Landing pages report</td></tr>
+        <tr><td>The whole journey</td><td>Clicks and spend, visits and apply starts, applications, interviews and hires</td><td>The ad platforms, GA4 and the ATS, for the same roles and dates</td></tr>
+      </tbody>
+    </table>
+    <p class="lede" style="font-size:16px">Never paste passwords. Leave candidates' names out; counts are enough.</p>
+  </div>
+</section>
+
+<section id="day">
+  <div class="wrap">
+    <h2>Day to day.</h2>
+    <p class="lede">You don't have to name the skills; Claude picks them when a request fits. Some of the jobs they cover:</p>
+    <table class="t">
+      <thead><tr><th>When</th><th>Ask Claude</th><th>Runs</th></tr></thead>
+      <tbody>
+        <tr><td>A campaign is about to go live</td><td>"Here's the ads export and the page. Check they match before we launch."</td><td><code>ppc-message-match</code>, <code>ppc-landing-page</code></td></tr>
+        <tr><td>Writing ads for a new role</td><td>"Write RSA headlines and Meta copy for a night-shift Warehouse Operative in Daventry, £13.20 an hour."</td><td><code>ppc-job-ads</code></td></tr>
+        <tr><td>Clicks but no applications</td><td>"We get clicks on the care roles but hardly any applications. Here's the Google Ads report and the GA4 funnel."</td><td><code>ppc-candidate-journey</code>, <code>ppc-apply-flow</code></td></tr>
+        <tr><td>Applications suddenly drop</td><td>"Applications fell 40% this week on the driver roles. What broke?"</td><td><code>ppc-reliability</code>, <code>ppc-tracking</code></td></tr>
+        <tr><td>Roles keep closing</td><td>"Check the live ads against this job feed and tell me what's still spending on closed roles."</td><td><code>ppc-reliability</code></td></tr>
+        <tr><td>The client moves ATS or site</td><td>"They've moved to Greenhouse. Check the click ID and conversions still work."</td><td><code>ppc-tracking</code>, <code>ppc-apply-flow</code></td></tr>
+        <tr><td>Landing page experience "below average"</td><td>"Why is landing page experience below average on these keywords?"</td><td><code>ppc-speed</code>, <code>ppc-message-match</code></td></tr>
+        <tr><td>Before changing bid strategy</td><td>"Are our conversions good enough to bid on?"</td><td><code>ppc-tracking</code></td></tr>
+        <tr><td>Monthly or quarterly client review</td><td>"/ppc-review for the warehouse hiring campaign, November."</td><td>All of them, plus the report card</td></tr>
+        <tr><td>Building a new landing page</td><td>"Build a landing page for this role using the landing page rules."</td><td><code>ppc-landing-page</code> as the spec</td></tr>
+      </tbody>
+    </table>
   </div>
 </section>
 
@@ -170,13 +206,7 @@
       <div><h3>By hand, for every project</h3><pre><code>git clone https://github.com/ChristianCato/claude-ppc-skills
 cp -r claude-ppc-skills/skills/* ~/.claude/skills/</code></pre></div>
     </div>
-    <p class="lede">You don't have to name the skills. Ask the way you would ask a colleague:</p>
-    <div class="ask">
-      <p>Audit the landing page for the Leeds HGV campaign</p>
-      <p>Why are we getting clicks but no applications on the care roles?</p>
-      <p>Write RSA headlines for a night-shift Warehouse Operative in Daventry, £13.20 an hour</p>
-      <p>Check our GTM container and tell me if apply submits are tracked properly</p>
-    </div>
+    <p class="lede">Then run <code>/ppc-review</code>, or ask in your own words. Restart Claude Code after installing so it picks the skills up.</p>
   </div>
 </section>
 
@@ -187,7 +217,8 @@ cp -r claude-ppc-skills/skills/* ~/.claude/skills/</code></pre></div>
 <script>
   // ponytail: two small data arrays and plain DOM.
   const SKILLS = [
-    ['candidate-journey', 'Start here', 'Maps the whole journey from ad to page to apply to ATS to follow-up, finds where candidates drop out and points you at the skill for each gap.'],
+    ['review', 'Start here', 'Gathers the ads, pages and numbers, runs everything below in order, scores each area before and after, and writes a report card with the next three fixes.'],
+    ['candidate-journey', 'Journey', 'Maps the whole journey from ad to page to apply to ATS to follow-up, finds where candidates drop out and points you at the skill for each gap.'],
     ['landing-page', 'Page', 'One goal per page, what has to sit on the first phone screen, pay and job facts, trust, form length and what to A/B test first. Scored out of 100.'],
     ['apply-flow', 'Page', 'Steps, fields, account walls, CV upload on a phone, apply with LinkedIn or Indeed, and the hand-off to the ATS without losing the source.'],
     ['message-match', 'Ads', 'Ad against page: job title, pay, location, hours and every promise in the ad, then rewrites whichever side is wrong.'],

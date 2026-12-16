@@ -4,26 +4,79 @@
 
 # <img src="assets/logo.svg" alt="" width="40" align="top"> Claude PPC skills
 
-I run PPC at a recruitment marketing agency. Most of the wasted spend I find in audits happens after the click: a landing page that says "Fulfilment Associate II" when the ad said "Warehouse Operative", an apply button below the fold, a Workday redirect that throws away the gclid, a role that closed on Friday and spent all weekend.
+Claude Code skills for anyone running recruitment PPC. They check what happens after the click, which is where most wasted spend is: a landing page that says "Fulfilment Associate II" when the ad said "Warehouse Operative", an apply button below the fold, a redirect to the ATS that throws away the gclid, a role that closed on Friday and spent all weekend.
 
-I'd been checking the same things by hand on every audit, so I wrote them down as Claude Code skills. Give Claude a landing page, an ad account export or a GTM container and it works through the list, fixes what it can and tells you what's left. The rules lean on Google, Meta and LinkedIn's own documentation, and each skill links to the source wherever a rule depends on one. I checked the facts in December 2026; platforms change, so follow the link before you build on a detail.
+Give Claude the ads, the pages and the numbers, and the skills work through the same checks every time, fix what they can, and say what's left and who needs to do it. `/ppc-review` runs all of them and writes a report card you can send to a client or a manager.
 
-This is for our team first. Visual design and UI copy live in my other repo, [claude-ui-skills](https://github.com/ChristianCato/claude-ui-skills).
+The rules lean on Google, Meta and LinkedIn's own documentation, and each skill links its sources. They were checked in December 2026; platforms change, so follow the link before you build on a detail. Visual design and page copy are covered by [claude-ui-skills](https://github.com/ChristianCato/claude-ui-skills).
 
-**[See the skills and try the demos →](https://christiancato.github.io/claude-ppc-skills/)**
+**[See the skills and a sample report card →](https://christiancato.github.io/claude-ppc-skills/)**
 
-| Skill | Looks at | Scored |
+## The skills
+
+| | Skill | Looks at |
 | --- | --- | --- |
-| [`ppc-landing-page`](skills/ppc-landing-page/SKILL.md) | One goal, the first phone screen, pay and job facts, trust, form length, what to A/B test first | out of 100 |
-| [`ppc-apply-flow`](skills/ppc-apply-flow/SKILL.md) | Steps, fields, account walls, CV upload on a phone, hand-off to the ATS, where people drop out | |
-| [`ppc-message-match`](skills/ppc-message-match/SKILL.md) | Ad vs page: job title, pay, location, hours and every promise in the ad | |
-| [`ppc-job-ads`](skills/ppc-job-ads/SKILL.md) | Searchable titles vs internal titles, pay in the ad, platform character limits, employment ad rules | |
-| [`ppc-tracking`](skills/ppc-tracking/SKILL.md) | Consent mode v2, GA4 events, Google Ads conversions, cross-domain to the ATS, offline import of hires, UTMs | out of 100 |
-| [`ppc-reliability`](skills/ppc-reliability/SKILL.md) | Dead links, broken forms, closed roles still spending, tracking that stopped, alerting | in £ wasted |
-| [`ppc-speed`](skills/ppc-speed/SKILL.md) | Core Web Vitals on real mobile data and what landing page experience does to Quality Score | |
-| [`ppc-candidate-journey`](skills/ppc-candidate-journey/SKILL.md) | Ad to page to apply to ATS to follow-up, remarketing, cost per interview | |
+| **Start here** | [`ppc-review`](skills/ppc-review/SKILL.md) | Gathers what it needs, runs everything below in order, scores each area out of 100 before and after, and writes a report card with the next three fixes |
+| Journey | [`ppc-candidate-journey`](skills/ppc-candidate-journey/SKILL.md) | Ad to page to apply to ATS to follow-up, where candidates drop out, remarketing, cost per interview |
+| Waste | [`ppc-reliability`](skills/ppc-reliability/SKILL.md) | Dead links, broken forms, closed roles still spending, tracking that stopped, alerting, all in pounds |
+| Ads | [`ppc-message-match`](skills/ppc-message-match/SKILL.md) | Ad against page: job title, pay, location, hours and every promise in the ad |
+| Page | [`ppc-landing-page`](skills/ppc-landing-page/SKILL.md) | One goal, the first phone screen, pay and job facts, trust, form length, what to A/B test first |
+| Page | [`ppc-apply-flow`](skills/ppc-apply-flow/SKILL.md) | Steps, fields, account walls, CV upload on a phone, hand-off to the ATS, where people drop out |
+| Ads | [`ppc-job-ads`](skills/ppc-job-ads/SKILL.md) | Searchable titles over internal ones, pay in the ad, platform character limits, employment ad rules |
+| Speed | [`ppc-speed`](skills/ppc-speed/SKILL.md) | Core Web Vitals on real mobile data and what landing page experience does to Quality Score |
+| Measurement | [`ppc-tracking`](skills/ppc-tracking/SKILL.md) | Consent mode v2, GA4 events, Google Ads conversions, cross-domain to the ATS, offline import of hires, UTMs |
 
-The scores are there to rank fixes and show progress between audits. Each one lists every deduction, so you can argue with it.
+Every score lists each deduction with its points, so you can argue with it.
+
+## What to give it
+
+The skills don't log into ad accounts. Claude works from what you give it in the chat: pasted text, an exported CSV, screenshots, a URL, or read access you grant yourself. If an ad platform is connected to Claude as a connector, it can read from there instead. When something is missing, the skill asks for it and says where to find it.
+
+| To check | Give it | Where to get it |
+| --- | --- | --- |
+| Ads against pages (`ppc-message-match`) | The ads and the page URL | Google Ads › Ads › Download (CSV), or Google Ads Editor › Export. Meta Ads Manager › Export. LinkedIn Campaign Manager › Export. For a few ads, paste the text or a screenshot of the preview. |
+| A landing page or apply flow | The URL, or the code if you build the page; the ads that point at it | The final URL from the ads export |
+| Job ad copy (`ppc-job-ads`) | The job spec: internal title, pay, location, hours, client wording rules | The client brief or the ATS |
+| Wasted spend (`ppc-reliability`) | Every final URL with its spend, and the live roles | Google Ads › Landing pages (CSV); the job feed URL or an ATS export of live roles |
+| Tracking (`ppc-tracking`) | Read access to GTM, GA4 and Google Ads conversions, or screenshots | The client's admin grants access to your login |
+| Speed (`ppc-speed`) | The landing pages with the most spend | Google Ads › Landing pages |
+| The whole journey | Numbers for each stage: clicks and spend, visits and apply starts, applications, interviews, hires | The ad platforms, GA4 and the ATS, for the same roles and dates |
+
+Never paste passwords. Leave candidates' names out; counts are enough.
+
+## Day to day
+
+| When | Ask Claude | Runs |
+| --- | --- | --- |
+| A campaign is about to go live | "Here's the ads export and the page. Check they match before we launch." | `ppc-message-match`, `ppc-landing-page` |
+| Writing ads for a new role | "Write RSA headlines and Meta copy for a night-shift Warehouse Operative in Daventry, £13.20 an hour." | `ppc-job-ads` |
+| Clicks but no applications | "We get clicks on the care roles but hardly any applications. Here's the Google Ads report and the GA4 funnel." | `ppc-candidate-journey`, then `ppc-apply-flow` |
+| Applications suddenly drop | "Applications fell 40% this week on the driver roles. What broke?" | `ppc-reliability`, `ppc-tracking` |
+| Roles keep closing | "Check the live ads against this job feed and tell me what's still spending on closed roles." | `ppc-reliability` |
+| The client moves ATS or careers site | "They've moved from Workday to Greenhouse. Check the click ID and the conversions still work." | `ppc-tracking`, `ppc-apply-flow` |
+| Quality Score shows "below average" landing page experience | "Why is landing page experience below average on these keywords?" | `ppc-speed`, `ppc-message-match` |
+| Before changing bid strategy | "Are our conversions good enough to bid on?" | `ppc-tracking` |
+| Monthly or quarterly client review | "/ppc-review for Northline's warehouse hiring, November." | All of them, plus the report card |
+| Building a new landing page | "Build a landing page for this role using the landing page rules." | `ppc-landing-page` as the spec |
+
+You don't have to name the skills; Claude picks them when a request fits. You can also call one directly, such as `/ppc-tracking`.
+
+## ppc-review: one command, a score and a report card
+
+<img src="assets/previews/report-card.png" alt="A PPC review report card: overall 93, Ready for spend, eight area scores before and after, and what the review was given" width="100%">
+
+`/ppc-review` gathers the ads, pages and numbers, then runs the skills in order: journey, reliability, message match, landing page, apply flow, job ads, speed and tracking. It fixes what's in the agency's control, drafts the rest for the client or the ATS admin, and scores each area out of 100 before and after. A blocker costs 15 points, a major 8, a minor 3 and a polish item 1; landing pages and tracking use their own tables. Tracking weighs the most, because without it nobody can tell which spend worked.
+
+Click any area on the card for a plain-English breakdown: what was looked at, each deduction with its points, and the ad, page or code it came from. Add `?public` to the URL to hide URLs and the details of anything still open before it goes outside the team. The card also lists what the review was given, so the reader knows what the scores rest on.
+
+| Overall | Verdict |
+| --- | --- |
+| 90–100 | Ready for spend |
+| 75–89 | Nearly there |
+| 60–74 | Needs work |
+| Below 60 | Not ready |
+
+An open blocker means Not ready and an open major means Nearly there, whatever the number says.
 
 ## ppc-landing-page
 
@@ -105,21 +158,9 @@ Copy-Item -Recurse claude-ppc-skills\skills\* $env:USERPROFILE\.claude\skills\
 
 Restart Claude Code afterwards so it picks them up.
 
-## Use
+## What comes back
 
-You don't have to name the skills. Claude loads them when a request fits:
-
-> Audit the landing page for the Leeds HGV campaign: https://careers.example.co.uk/jobs/hgv-leeds
-
-> Why are we getting clicks but no applications on the care roles?
-
-> Write RSA headlines for a night-shift Warehouse Operative in Daventry, £13.20 an hour
-
-> Check our GTM container and tell me if apply submits are tracked properly
-
-Or call them directly, for example `/ppc-tracking` or `/ppc-message-match`. For a full audit, ask for the journey first and let it point you at the others.
-
-A review comes back in this shape, so you can check every change:
+Each skill reports in the same shape, so you can check every change:
 
 ```
 ## Landing page review: Care Assistant, Bristol (/jobs/care-assistant-bristol)
@@ -144,7 +185,7 @@ Score: 61/100 (mobile)
 
 ## Make them yours
 
-Each skill is one Markdown file, and every rule in it is a default. If a client has its own UTM convention, ATS or banned words, edit the matching `SKILL.md` in `skills/` and the next review follows it.
+Each skill is one Markdown file, and every rule in it is a default. Edit them for the team, or keep a copy per client. If a client has its own UTM convention, ATS or banned words, edit the matching `SKILL.md` in `skills/` and the next review follows it.
 
 ```
 claude-ppc-skills/
@@ -152,6 +193,7 @@ claude-ppc-skills/
 │   ├── plugin.json
 │   └── marketplace.json
 ├── skills/
+│   ├── ppc-review/       SKILL.md, report-template.html
 │   ├── ppc-landing-page/SKILL.md
 │   ├── ppc-apply-flow/SKILL.md
 │   ├── ppc-message-match/SKILL.md
@@ -165,6 +207,6 @@ claude-ppc-skills/
 
 ---
 
-If a rule's out of date or made something worse, tell me or open an issue. Platform documentation moves faster than I can re-check it.
+If a rule's out of date or made something worse, open an issue. Platform documentation moves faster than anyone can re-check it.
 
 [Christian Cato](https://github.com/ChristianCato). MIT licence.

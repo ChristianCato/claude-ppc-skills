@@ -11,6 +11,8 @@ The other skills cover each stage in detail: `ppc-job-ads` (the ad), `ppc-messag
 
 ## How to use this skill
 
+**What you need first:** numbers for each stage for one role or role family and date range: clicks and spend from the ad platforms, visits and apply starts from GA4, and applications, interviews and hires from the ATS. Claude doesn't log into ad accounts by itself, so these come from the person: pasted text, an exported CSV, screenshots, or a connected ad platform if one is set up. If something is missing, ask for it and say where to find it before starting; [`ppc-review`](../ppc-review/SKILL.md) section 1 lists where each export lives.
+
 1. Draw the journey for one role, with real numbers where you have them (section 1).
 2. Find the biggest relative drop. That's where to look first.
 3. Check the stages after "submitted" (section 3); that's where agencies usually have no visibility and the most to gain.

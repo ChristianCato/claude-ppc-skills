@@ -16,6 +16,8 @@ You pay for the click whether the page loads or not. A slow page loses some of t
 
 ## How to use this skill
 
+**What you need first:** the landing page URLs with the most spend (Google Ads › Landing pages report); the skill measures the rest itself. Claude doesn't log into ad accounts by itself, so these come from the person: pasted text, an exported CSV, screenshots, or a connected ad platform if one is set up. If something is missing, ask for it and say where to find it before starting; [`ppc-review`](../ppc-review/SKILL.md) section 1 lists where each export lives.
+
 1. Measure field data first: PageSpeed Insights for each top landing page URL (by spend), mobile tab. Field data is real Chrome users over the last 28 days at the 75th percentile ([PageSpeed Insights docs](https://developers.google.com/speed/docs/insights/v5/about)). If there isn't enough traffic for field data, use the origin's data and lab results, and say so.
 2. Check Google Ads › Landing pages for mobile speed score and mobile-friendly click rate ([Google Ads Help](https://support.google.com/google-ads/answer/7450207)), and Quality Score columns by keyword.
 3. Find the cause with the lab report (PageSpeed Insights diagnostics, or Chrome DevTools Performance on a throttled phone profile).
