@@ -1,5 +1,7 @@
 <img src="assets/banner.svg" alt="Claude PPC skills: stop paying for clicks that can't apply" width="100%">
 
+<img src="assets/mascot.svg" alt="The PPC cursor: an arrow pointer in a headset with a lanyard badge" width="150" align="right">
+
 # <img src="assets/logo.svg" alt="" width="40" align="top"> Claude PPC skills
 
 I run PPC at a recruitment marketing agency. Most of the wasted spend I find in audits happens after the click: a landing page that says "Fulfilment Associate II" when the ad said "Warehouse Operative", an apply button below the fold, a Workday redirect that throws away the gclid, a role that closed on Friday and spent all weekend.
