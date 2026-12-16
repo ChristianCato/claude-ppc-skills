@@ -10,6 +10,8 @@ I'd been checking the same things by hand on every audit, so I wrote them down a
 
 This is for our team first. Visual design and UI copy live in my other repo, [claude-ui-skills](https://github.com/ChristianCato/claude-ui-skills).
 
+**[See the skills and try the demos →](https://christiancato.github.io/claude-ppc-skills/)**
+
 | Skill | Looks at | Scored |
 | --- | --- | --- |
 | [`ppc-landing-page`](skills/ppc-landing-page/SKILL.md) | One goal, the first phone screen, pay and job facts, trust, form length, what to A/B test first | out of 100 |
@@ -80,7 +82,7 @@ PPC reporting tends to stop at "application submitted", but the client is paying
 
 ## Install
 
-**As a plugin.** The repo is private, so you'll need access to it and a GitHub login in your terminal (`gh auth login`). Then, inside Claude Code:
+**As a plugin**, inside Claude Code:
 
 ```
 /plugin marketplace add ChristianCato/claude-ppc-skills
