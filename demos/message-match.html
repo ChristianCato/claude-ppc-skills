@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Message match · Claude PPC skills</title>
+<style>
+  :root { --paper: oklch(0.97 0.006 265); --surface: oklch(1 0 0); --ink: oklch(0.22 0.025 265); --muted: oklch(0.5 0.02 265); --faint: oklch(0.22 0.025 265 / 0.09); --accent: oklch(0.62 0.18 30); --pass: oklch(0.5 0.13 155); --fail: oklch(0.58 0.19 28); }
+  * { box-sizing: border-box; margin: 0; }
+  body { background: var(--paper); color: var(--ink); font: 16px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 32px 24px 64px; }
+  a { color: inherit; } .back { font-size: 14px; color: var(--muted); }
+  h1 { font: 400 clamp(34px, 5vw, 56px)/1.05 Georgia, serif; letter-spacing: -0.02em; margin-top: 18px; }
+  .lede { margin-top: 12px; font-size: 18px; max-width: 62ch; color: oklch(0.38 0.02 265); }
+  .controls { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 20px 36px; }
+  .controls b { display: block; font-size: 13px; color: var(--muted); font-weight: 600; margin-bottom: 8px; }
+  .seg { display: inline-flex; flex-wrap: wrap; gap: 4px; background: var(--faint); padding: 4px; border-radius: 12px; }
+  .seg button { border: 0; background: none; padding: 9px 14px; border-radius: 9px; font: 600 14px system-ui, sans-serif; color: var(--ink); cursor: pointer; }
+  .seg button[aria-pressed="true"] { background: var(--surface); box-shadow: 0 1px 3px oklch(0.2 0.025 265 / 0.15); }
+  .grid { margin-top: 24px; display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  .panel { background: var(--surface); border-radius: 18px; padding: 20px 22px; box-shadow: 0 1px 2px oklch(0.2 0.025 265 / 0.06); }
+  .panel h2 { font-size: 13px; color: var(--muted); font-weight: 600; margin-bottom: 10px; }
+  pre { background: var(--ink); color: oklch(0.93 0.01 265); border-radius: 12px; padding: 14px 16px; font: 13px/1.65 ui-monospace, Consolas, monospace; overflow-x: auto; white-space: pre; }
+  .hl { color: oklch(0.82 0.13 75); }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; margin-top: 12px; }
+  th { text-align: left; font-size: 12px; color: var(--muted); font-weight: 600; padding-bottom: 6px; }
+  td { padding: 9px 0; border-top: 1px solid var(--faint); font-variant-numeric: tabular-nums; }
+  tr.leak td { color: var(--fail); font-weight: 600; }
+  .empty { padding: 18px 0; color: var(--muted); border-top: 1px solid var(--faint); }
+  .verdict { margin-top: 16px; padding: 14px 16px; border-radius: 12px; font-weight: 600; }
+  .verdict.bad { background: oklch(0.58 0.19 28 / 0.1); color: var(--fail); }
+  .verdict.ok { background: oklch(0.62 0.14 155 / 0.12); color: var(--pass); }
+  .verdict.meh { background: oklch(0.74 0.14 75 / 0.16); color: oklch(0.45 0.1 70); }
+  .note { margin-top: 28px; font-size: 15px; color: var(--muted); max-width: 70ch; }
+  @media (max-width: 860px) { .grid { grid-template-columns: 1fr; } }
+</style>
+<style>
+  .fields { display: grid; gap: 10px; }
+  label { font-size: 13px; font-weight: 600; color: var(--muted); display: grid; gap: 4px; }
+  input, select { font: 15px system-ui, sans-serif; padding: 8px 10px; border: 1px solid var(--faint); border-radius: 9px; background: var(--paper); color: var(--ink); }
+  .chk { display: flex; gap: 8px; align-items: center; color: var(--ink); font-weight: 500; font-size: 15px; }
+  .ad { border: 1px solid var(--faint); border-radius: 12px; padding: 12px 14px; margin-bottom: 14px; font-family: Arial, sans-serif; }
+  .ad small { font-size: 12px; color: #202124; } .ad .t { color: #1a0dab; font-size: 18px; line-height: 1.3; margin: 2px 0; } .ad p { font-size: 14px; color: #4d5156; }
+  .phone { border: 8px solid var(--ink); border-radius: 26px; padding: 16px 14px; margin-bottom: 14px; background: #fff; max-width: 300px; }
+  .phone h3 { font: 700 20px/1.2 system-ui, sans-serif; } .phone p { font-size: 14px; margin-top: 4px; color: #444; } .phone .cta { margin-top: 10px; background: var(--accent); color: #fff; text-align: center; border-radius: 10px; padding: 10px; font-weight: 700; font-size: 14px; }
+  .mt td:first-child { font-weight: 600; } .mt td:last-child { font-weight: 600; } .ok2 { color: var(--pass); } .no { color: var(--fail); }
+  .mt small { display: block; font-weight: 400; color: var(--muted); font-size: 12px; }
+  .score { font: 600 40px/1 system-ui, sans-serif; letter-spacing: -0.03em; }
+  .fixbtn { margin-top: 12px; border: 0; background: var(--ink); color: var(--paper); font: 600 14px system-ui, sans-serif; padding: 10px 16px; border-radius: 10px; cursor: pointer; }
+  .grid3 { margin-top: 24px; display: grid; grid-template-columns: 1fr 1fr 1.2fr; gap: 18px; }
+  @media (max-width: 960px) { .grid3 { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="../index.html">← Claude PPC skills</a>
+  <h1>Does the page say what the ad said?</h1>
+  <p class="lede">Someone clicks an ad for a Warehouse Operative on £13.20 an hour and lands on "Fulfilment Associate II, competitive salary". They think they're in the wrong place and leave. Change either side and the match table updates.</p>
+  <div class="grid3">
+    <div class="panel"><h2>The ad</h2><div class="ad" id="adv"></div><div class="fields">
+      <label>Job title<input id="a-title" value="Warehouse Operative"></label>
+      <label>Pay<input id="a-pay" value="£13.20 an hour"></label>
+      <label>Location<input id="a-loc" value="Daventry"></label>
+      <label>Shift<input id="a-shift" value="Nights"></label>
+      <label>Promise<select id="a-prom"><option>Apply in 2 minutes</option><option>No CV needed</option><option value="">No promise</option></select></label></div></div>
+    <div class="panel"><h2>The landing page, first phone screen</h2><div class="phone" id="pg"></div><div class="fields">
+      <label>Headline job title<input id="p-title" value="Fulfilment Associate II"></label>
+      <label>Pay shown<input id="p-pay" value="Competitive"></label>
+      <label>Location shown<input id="p-loc" value="Midlands"></label>
+      <label>Shift shown<input id="p-shift" value=""></label>
+      <label>Fields before the first submit<input id="p-fields" type="number" value="14" min="1"></label>
+      <label class="chk"><input type="checkbox" id="p-cv" checked> CV upload required</label></div></div>
+    <div class="panel"><h2>Match table</h2><div class="score" id="score"></div><table class="mt"><tbody id="mt"></tbody></table><button class="fixbtn" id="fix" type="button">Fix the page</button></div>
+  </div>
+  <p class="note"><code>ppc-message-match</code> fills in this table for every ad pointing at a page. When the page is vaguer than the ad, it fixes the page; when the ad promises something the job or the apply flow can't keep, it fixes the ad.</p>
+</div>
+<script>
+  const $ = id => document.getElementById(id), v = id => $(id).value.trim(), esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+  const norm = s => s.toLowerCase().replace(/[^a-z0-9£.]+/g, ' ').trim();
+  const money = s => (s.match(/£\s?\d+(?:[.,]\d+)*/g) || []).map(x => x.replace(/[£\s,]/g, ''));
+  function calc() {
+    const prom = v('a-prom'), fields = +$('p-fields').value, cv = $('p-cv').checked;
+    const rows = [
+      ['Job title', norm(v('a-title')) === norm(v('p-title')), 'Word for word, so the click feels right', v('p-title') ? `Page says "${v('p-title')}"` : 'No title on the page'],
+      ['Pay', money(v('a-pay')).length > 0 && money(v('a-pay')).every(n => money(v('p-pay')).includes(n)), 'The same number and unit', `Page says "${v('p-pay') || 'nothing'}"`],
+      ['Location', !!v('a-loc') && norm(v('p-loc')).includes(norm(v('a-loc'))), 'At least as specific as the ad', `Page says "${v('p-loc') || 'nothing'}"`],
+      ['Shift', !v('a-shift') || norm(v('p-shift')).includes(norm(v('a-shift'))), 'Hours or shift pattern from the ad', v('p-shift') ? `Page says "${v('p-shift')}"` : 'Not on the first screen'],
+      ['Promise', !prom || (prom === 'No CV needed' ? !cv : fields <= 6 && !cv), prom ? `"${prom}" has to survive the apply flow` : 'No promise made', prom === 'No CV needed' ? (cv ? 'The form asks for a CV' : 'CV optional') : `${fields} fields${cv ? ' and a CV upload' : ''}`],
+    ];
+    const n = rows.filter(r => r[1]).length;
+    $('score').innerHTML = `${n} of 5 <span style="font-size:15px;font-weight:500;color:var(--muted)">match</span>`;
+    $('mt').innerHTML = rows.map(([k, ok, rule, got]) => `<tr><td>${k}<small>${esc(rule)}</small></td><td style="text-align:right" class="${ok ? 'ok2' : 'no'}">${ok ? 'Match' : 'Mismatch'}<small>${esc(got)}</small></td></tr>`).join('');
+    $('adv').innerHTML = `<small>Sponsored · northline.example/jobs</small><div class="t">${esc(v('a-title'))} | ${esc(v('a-pay'))}</div><p>${esc(v('a-shift'))} in ${esc(v('a-loc'))}. ${esc(prom)}${prom ? '.' : ''} Weekly pay, free parking.</p>`;
+    $('pg').innerHTML = `<h3>${esc(v('p-title') || 'Join our team')}</h3><p>${esc([v('p-pay'), v('p-loc'), v('p-shift')].filter(Boolean).join(' · '))}</p><div class="cta">${fields <= 6 && !cv ? 'Apply in 2 minutes' : 'Create an account to apply'}</div>`;
+  }
+  $('fix').onclick = () => { $('p-title').value = v('a-title'); $('p-pay').value = v('a-pay'); $('p-loc').value = v('a-loc') + ', Northamptonshire'; $('p-shift').value = v('a-shift') + ', 22:00 to 06:00'; $('p-fields').value = 5; $('p-cv').checked = false; calc(); };
+  document.querySelectorAll('input, select').forEach(el => el.addEventListener('input', calc));
+  calc();
+</script>
+</body>
+</html>
